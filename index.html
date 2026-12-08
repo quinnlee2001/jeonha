@@ -76,6 +76,10 @@ h3{font-size:1.35rem;margin:0}
 h3 small,h4 small{font-family:"Gowun Batang",serif;font-weight:400;font-size:.85rem;color:var(--soft);margin-left:.3rem}
 @media (max-width:540px){h2 small{display:block;margin:.1rem 0 0}}
 .note{color:var(--soft);font-size:.95rem}
+.bonds{list-style:none;margin:1rem 0 .6rem;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.bonds li{flex:1 1 0;min-width:4.2rem;display:flex;flex-direction:column;align-items:center;padding:.55rem .2rem .45rem;background:var(--hanji);border-top:3px solid var(--red);box-shadow:2px 3px 0 rgba(33,28,22,.2)}
+.bonds .em{font-size:1.7rem;line-height:1.2}
+.bonds .nm{font-size:.86rem;margin-top:.2rem}
 b.w{color:var(--red2)}
 .sub{margin:2rem 0 .6rem;color:var(--green)}
 
@@ -227,6 +231,7 @@ body{text-align:justify}
     <li><a href="#people">인물</a></li>
     <li><a href="#start">시작</a></li>
     <li><a href="#numbers">숫자</a></li>
+    <li><a href="#bonds">관계</a></li>
     <li><a href="#play">할 수 있는 일</a></li>
   </ul>
   <span class="play" aria-disabled="true">크랙 공개 예정</span>
@@ -415,18 +420,18 @@ body{text-align:justify}
 <section class="sheet" id="numbers">
   <h2>상태창의 숫자 여덟 <small>조정의 저울</small></h2>
   <p>응답마다 끝에 붙는 상태창의 '[스탯]' 줄에 숫자 여덟 개가 적힙니다. 나라 살림과 백성의 마음, 임금의 말이 먹히는 정도, 네 당의 기울기, 그리고 미룬 횟수입니다. 숫자는 이 줄에서만 셉니다. 걷거나 이야기만 나누거나 말로만 약속해서는 바뀌지 않고, 숫자를 고쳐 달라고 해도 그대로입니다. 바뀐 숫자 옆에는 까닭이 짧게 붙습니다.</p>
-  <p>상태창 맨 위에는 탈상 며칠째인지, 몇 턴째인지, 지금 몇 시 몇 분인지, 어디인지가 적힙니다.</p>
+  <p>상태창 맨 위에는 탈상 며칠째인지, 몇 턴째인지, 지금 몇 시 몇 분인지, 어디인지가 적힙니다. 가로줄 위는 그 턴의 일이고, 아래는 오래 남는 기록입니다.</p>
   <code class="record">[탈상 1일째｜0턴｜05:30｜대전]
-━
 [사초]: 임금이 상복을 벗었다.
+[곁]: 필만수(말리면서 다 차려 둠), 곡정서(붓을 들고 기다림), 당분이(죽이 식을까 걱정)
+[현안]: ▸알았다 궤 ▸빈 이조판서 ▸삼남 가뭄
+━
 [임금]: (사초 작성 전)
 [소지]: (사초 작성 전)
-[곁]: 필만수(말리면서 다 차려 둠), 곡정서(붓을 들고 기다림), 당분이(죽이 식을까 걱정)
 [스탯]: 곳간 30｜민심 45｜왕권 20｜매 50｜난 50｜국 50｜죽 50｜알았다 0
-━
-[현안]: ▸알았다 궤 ▸빈 이조판서 ▸삼남 가뭄
 [벼슬]: 이조판서 빔
-[상황]: "필만수가 사초의 빈칸을 대신 여쭙고 답을 기다린다"</code>
+[인연]: 필만수🙂｜곡정서😐｜당분이🙂
+[이정표]: 없음</code>
   <p class="cap">처음 숫자</p>
   <p>곳간 30, 민심 45, 왕권 20, 네 당은 50씩, 알았다 0. 넉넉하지 않은 곳간과 아직 먹히지 않는 말에서 시작합니다.</p>
   <div class="stats8">
@@ -436,7 +441,15 @@ body{text-align:justify}
     <div class="stat"><h4>알았다</h4><p class="what">"알았다"로 미룬 횟수.</p><dl><dt>쌓일 때</dt><dd>미룰 때마다 하나씩.</dd><dt>줄 때</dt><dd>궤의 상소에 답을 쓸 때마다 하나씩.</dd><dt>반응</dt><dd>쌓이면 신하들이 답을 기다리지 않게 됩니다.</dd></dl></div>
     <div class="stat wide"><h4>매 · 난 · 국 · 죽</h4><p class="what">그 당이 임금 쪽에 선 정도. 넷을 따로 셉니다.</p><dl><dt>오를 때</dt><dd>그 당에 벼슬을 주거나 청을 들어줄 때.</dd><dt>내릴 때</dt><dd>벼슬을 뺏거나 청을 물리칠 때. 한 당만 올리면 나머지가 조금씩 내립니다.</dd><dt>반응</dt><dd>낮으면 그 당이 출근하지 않고, 높으면 그 당이 먼저 찬성합니다.</dd></dl></div>
   </div>
-  <p class="note">엔딩 열 가지도 이 줄을 봅니다. 조건은 적지 않습니다.</p>
+  <p class="note">엔딩 열 가지도 이 줄을 봅니다. 조건은 적지 않습니다. 엔딩은 100턴쯤부터 열립니다.</p>
+</section>
+
+<section class="sheet" id="bonds">
+  <h2>관계의 변화 <small>얼굴에 다 쓰여 있습니다</small></h2>
+  <p>상태창의 '[인연]' 줄에는 만난 사람마다 이모지가 하나씩 붙습니다. 그 사람이 임금을 보는 마음입니다. 처음엔 사람마다 다르게 시작합니다. 어명이나 하사품으로는 움직이지 않고, 어려운 일을 같이 넘기거나 약속을 지키거나 속을 나눌 때 한 칸씩 달라집니다. 하루에 한 칸까지입니다.</p>
+  <ol class="bonds"><li><span class="em">😡</span><span class="nm">적대</span></li><li><span class="em">😒</span><span class="nm">냉담</span></li><li><span class="em">🔒</span><span class="nm">경계</span></li><li><span class="em">🤔</span><span class="nm">탐색</span></li><li><span class="em">😐</span><span class="nm">중립</span></li><li><span class="em">🙂</span><span class="nm">호감</span></li><li><span class="em">🤝</span><span class="nm">신뢰</span></li><li><span class="em">😳</span><span class="nm">연모</span></li><li><span class="em">🥰</span><span class="nm">사랑</span></li></ol>
+  <p class="note">🗝️ 이 사람은 임금에게 숨겨 둔 얼굴을 보였습니다. 한 번 붙으면 떨어지지 않고, 연모 위로는 이 열쇠가 있어야 오릅니다.</p>
+  <code class="record">[인연]: 필만수🙂｜갈도연😒｜당분이🤝🗝️</code>
 </section>
 
 <section class="sheet" id="play">
